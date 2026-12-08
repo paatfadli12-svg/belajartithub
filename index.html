@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHADOW  STORE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0c1020;
+    color: white;
+}
+
+header {
+    background: #171e35;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: #ff9b28;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+header span {
+    color: white;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px;
+    background: linear-gradient(130deg,#171e35,#283d68);
+}
+
+.hero h1 {
+    font-size: 32px;
+    color: #ffad33;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: #192139;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #ffad33;
+}
+
+.game-list, .nominal-list {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+
+.game, .nominal {
+    background: #28334f;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.game.selected, .nominal.selected {
+    border-color: #ffad33;
+    background: #394667;
+}
+
+.game {
+    font-size: 17px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    background: #28334f;
+    color: white;
+    border: 1px solid #485572;
+    border-radius: 8px;
+}
+
+.nominal strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.nominal small {
+    color: #ffb84d;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #ff9828;
+    color: #151515;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #ffc15d;
+}
+
+#ringkasan {
+    line-height: 2;
+}
+
+footer {
+    background: #080c18;
+    text-align: center;
+    padding: 20px;
+    color: #aaa;
+}
+
+@media(max-width:500px) {
+    .game-list, .nominal-list {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SHADOW<span>TOP UP</span></div>
+    <div>⚡ Fast & Easy</div>
+</header>
+
+<section class="hero">
+    <h1>TOP UP GAME FAVORITMU</h1>
+    <p>Murah • Cepat • Mudah</p>
+</section>
+
+<div class="container">
+
+<div class="card">
+    <h2>🎮 PILIH GAME</h2>
+
+    <div class="game-list">
+        <div class="game selected" onclick="pilihGame(this,'Free Fire')">
+            🔥 Free Fire
+        </div>
+
+        <div class="game" onclick="pilihGame(this,'Mobile Legends')">
+            ⚔️ Mobile Legends
+        </div>
+
+        <div class="game" onclick="pilihGame(this,'PUBG Mobile')">
+            🎯 PUBG Mobile
+        </div>
+
+        <div class="game" onclick="pilihGame(this,'Honor of Kings')">
+            👑 Honor of Kings
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>👤 DATA AKUN</h2>
+
+    <label>User ID</label>
+    <input type="text" id="userID" placeholder="Masukkan User ID">
+
+    <label>Server ID (jika diperlukan)</label>
+    <input type="text" id="serverID" placeholder="Masukkan Server ID">
+</div>
+
+<div class="card">
+    <h2>💎 PILIH NOMINAL</h2>
+
+    <div class="nominal-list" id="daftarNominal"></div>
+</div>
+
+<div class="card">
+    <h2>💳 METODE PEMBAYARAN</h2>
+
+    <select id="pembayaran">
+        <option value="">Pilih pembayaran</option>
+        <option value="DANA">DANA</option>
+        <option value="OVO">OVO</option>
+        <option value="GoPay">GoPay</option>
+        <option value="Transfer Bank">Transfer Bank</option>
+        <option value="QRIS">QRIS</option>
+    </select>
+</div>
+
+<div class="card">
+    <h2>🧾 RINGKASAN PESANAN</h2>
+
+    <div id="ringkasan">
+        Game: Free Fire<br>
+        Nominal: Belum dipilih<br>
+        Harga: Rp0
+    </div>
+
+    <button onclick="pesanSekarang()">
+        PESAN SEKARANG
+    </button>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 SHADOW TOP UP STORE</p>
+    <p>Website Top Up Game</p>
+</footer>
+
+<script>
+
+let gameDipilih = "Free Fire";
+let nominalDipilih = null;
+
+const produk = {
+    "Free Fire": [
+        ["5 Diamonds",1000],
+        ["12 Diamonds",2000],
+        ["50 Diamonds",7000],
+        ["70 Diamonds",10000],
+        ["140 Diamonds",20000],
+        ["355 Diamonds",50000],
+        ["720 Diamonds",100000],
+        ["1450 Diamonds",200000],
+      ],
+  
+
+    "Mobile Legends": [
+        ["12 Diamonds",4000],
+        ["28 Diamonds",8000],
+        ["56 Diamonds",15000],
+        ["86 Diamonds",22000],
+        ["172 Diamonds",43000],
+        ["257 Diamonds",65000],
+        ["706 Diamonds",170000],
+        ["1412 Diamonds",340000]
+    ],
+
+    "PUBG Mobile": [
+        ["60 UC",16000],
+        ["325 UC",75000],
+        ["660 UC",150000],
+        ["1800 UC",380000],
+        ["3850 UC",750000]
+    ],
+
+    "Honor of Kings": [
+        ["16 Tokens",5000],
+        ["80 Tokens",20000],
+        ["240 Tokens",55000],
+        ["400 Tokens",90000],
+        ["800 Tokens",180000]
+    ]
+};
+
+function pilihGame(elemen,nama) {
+    gameDipilih = nama;
+    nominalDipilih = null;
+
+    document.querySelectorAll(".game").forEach(g => {
+        g.classList.remove("selected");
+    });
+
+    elemen.classList.add("selected");
+
+    tampilkanNominal();
+    updateRingkasan();
+}
+
+function tampilkanNominal() {
+    const daftar = document.getElementById("daftarNominal");
+
+    daftar.innerHTML = "";
+
+    produk[gameDipilih].forEach(item => {
+        const div = document.createElement("div");
+
+        div.className = "nominal";
+        div.innerHTML = `
+            <strong>${item[0]}</strong>
+            <small>Rp${item[1].toLocaleString("id-ID")}</small>
+        `;
+
+        div.onclick = function() {
+            document.querySelectorAll(".nominal").forEach(n => {
+                n.classList.remove("selected");
+            });
+
+            div.classList.add("selected");
+
+            nominalDipilih = item;
+            updateRingkasan();
+        };
+
+        daftar.appendChild(div);
+    });
+}
+
+function updateRingkasan() {
+    const harga = nominalDipilih ?
+        nominalDipilih[1] : 0;
+
+    document.getElementById("ringkasan").innerHTML = `
+        Game: ${gameDipilih}<br>
+        Nominal: ${nominalDipilih ? nominalDipilih[0] : "Belum dipilih"}<br>
+        Harga: Rp${harga.toLocaleString("id-ID")}
+    `;
+}
+
+function pesanSekarang() {
+    const id = document.getElementById("userID").value.trim();
+    const server = document.getElementById("serverID").value.trim();
+    const bayar = document.getElementById("pembayaran").value;
+
+    if (!id || !nominalDipilih || !bayar) {
+        alert("Lengkapi semua data pesanan!");
+        return;
+    }
+
+    const harga = nominalDipilih[1];
+
+    const pesan = `
+HALO ADMIN SHADOW SAYA MAU TOP UP!
+
+Game: ${gameDipilih}
+User ID: ${id}
+Server ID: ${server || "-"}
+Nominal: ${nominalDipilih[0]}
+Harga: Rp${harga.toLocaleString("id-ID")}
+Pembayaran: ${bayar}
+
+Saya ingin melakukan pemesanan.
+    `;
+
+    // GANTI NOMOR INI DENGAN NOMOR WHATSAPP TOKO
+    const nomorAdmin = "6283821460041";
+
+    const url = "https://wa.me/6283821460041" +
+        "?text=" + encodeURIComponent(pesan);
+
+    window.open(url,"_blank");
+}
+
+tampilkanNominal();
+updateRingkasan();
+
+</script>
+
+</body>
+</html>
